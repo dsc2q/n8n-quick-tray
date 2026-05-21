@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>n8n Quick Tray</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="window-container">
+    
+    <!-- COMMAND PALETTE TAB -->
+    <div id="palette-view" class="view-panel active">
+      <div class="search-bar">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="search-input" placeholder="Buscar automação ou digitar comando..." autofocus autocomplete="off">
+        <span class="settings-trigger-btn" id="btn-open-settings" title="Configurações (Ctrl+,)">⚙️</span>
+      </div>
+
+      <div class="results-container">
+        <div id="results-list" class="results-list">
+          <!-- Dynamically populated -->
+        </div>
+        <div id="empty-state" class="empty-state hidden">
+          <p>Nenhuma automação ou comando encontrado.</p>
+          <span class="sub-text">Pressione <strong>Ctrl + R</strong> para recarregar da API</span>
+        </div>
+      </div>
+
+      <div class="footer">
+        <div class="footer-tip">
+          Navegue com <span class="kbd">↑</span> <span class="kbd">↓</span> e execute com <span class="kbd">Enter</span>
+        </div>
+        <div class="footer-actions">
+          <span class="shortcut-legend"><span class="kbd">Esc</span> Fechar</span>
+          <span class="shortcut-legend"><span class="kbd">Ctrl+R</span> Recarregar</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SETTINGS VIEW TAB -->
+    <div id="settings-view" class="view-panel">
+      <div class="settings-header">
+        <h2>Configurações do Router & Atalhos</h2>
+        <button class="close-settings-btn" id="btn-close-settings">Voltar</button>
+      </div>
+
+      <div class="settings-content">
+        <!-- Connection Settings -->
+        <div class="settings-group">
+          <h3>Conexão com o n8n</h3>
+          <div class="form-row">
+            <label for="input-n8n-url">URL Base do n8n</label>
+            <input type="url" id="input-n8n-url" placeholder="http://localhost:5678">
+          </div>
+          <div class="form-row">
+            <label for="input-n8n-key">Chave de API do n8n (Opcional)</label>
+            <input type="password" id="input-n8n-key" placeholder="n8n_api_key_...">
+            <span class="field-help">Necessário para importar automaticamente workflows ativos.</span>
+          </div>
+          <div class="form-row">
+            <label for="input-shortcut">Atalho Global de Abertura</label>
+            <input type="text" id="input-shortcut" placeholder="Alt+Space">
+          </div>
+        </div>
+
+        <!-- Custom Webhooks Settings -->
+        <div class="settings-group">
+          <div class="group-header">
+            <h3>Comandos e Webhooks Manuais</h3>
+            <button class="add-btn" id="btn-add-webhook">+ Adicionar</button>
+          </div>
+          
+          <div class="webhook-list-container">
+            <table class="webhook-table">
+              <thead>
+                <tr>
+                  <th>Gatilho (ex: /nota)</th>
+                  <th>Nome do Comando</th>
+                  <th>URL do Webhook</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="webhook-table-body">
+                <!-- Dynamically populated webhooks -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-footer">
+        <span id="settings-status-msg" class="status-msg"></span>
+        <button class="save-btn" id="btn-save-settings">Salvar Configurações</button>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>
